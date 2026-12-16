@@ -72,7 +72,9 @@ function App() {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-    } catch {}
+    } catch {
+      // Storage blocked or full: the app keeps working without saved history.
+    }
   }, [history]);
 
   function generate() {
@@ -107,9 +109,9 @@ function App() {
     return `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.55;color:#202124">
       <p>${safe(email.greeting)}</p>
       <p>${safe(email.body)}</p>
-      <p>I'm Denmark, a web developer. I build fast, mobile-friendly websites for small businesses, and I can add things like online inquiries or a simple booking form if you need them. Here's my portfolio with live examples: <a href="${PORTFOLIO}">${PORTFOLIO}</a></p>
+      <p>I'm Denmark, a web developer. I build fast, mobile-friendly websites for small businesses, and I can add things like online inquiries or a simple booking form if you need them. Here's my portfolio with live examples: <a href="${PORTFOLIO}">Click Here for portfolio</a></p>
       <p>If you're interested, I'd be happy to send you a free mockup of what your website could look like, with no obligation.</p>
-      <p>Best regards,<br>Denmark Badeo<br>Web Developer<br><a href="${PORTFOLIO}">${PORTFOLIO}</a><br>LinkedIn: <a href="${LINKEDIN}">${LINKEDIN}</a></p>
+      <p>Best regards,<br>Denmark Badeo<br>Web Developer<br><a href="${PORTFOLIO}">Click Here for portfolio</a><br>LinkedIn: <a href="${LINKEDIN}">My Profile</a></p>
       <p>If you'd rather not hear from me, just reply "no" and I won't email again.</p>
     </div>`;
   }
@@ -282,7 +284,7 @@ function App() {
                     online inquiries or a simple booking form if you need them.
                     Here's my portfolio with live examples:{" "}
                     <a href={PORTFOLIO} target="_blank" rel="noreferrer">
-                      {PORTFOLIO}
+                      Click Here for portfolio
                     </a>
                   </p>
                   <p>
@@ -297,12 +299,12 @@ function App() {
                     Web Developer
                     <br />
                     <a href={PORTFOLIO} target="_blank" rel="noreferrer">
-                      {PORTFOLIO}
+                      Click Here for portfolio
                     </a>
                     <br />
                     LinkedIn:{" "}
                     <a href={LINKEDIN} target="_blank" rel="noreferrer">
-                      {LINKEDIN}
+                      My Profile
                     </a>
                   </p>
                   <p>
