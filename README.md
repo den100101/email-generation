@@ -1,29 +1,61 @@
-# Outreach Studio — Business Email Generator
+# Outreach Studio
 
-A local React + Vite app for generating personalized outreach emails and copying them into Gmail with rich-text hyperlinks.
+A small personal tool that generates personalized cold emails for businesses that don't have a website yet. Enter a business name, pick the business type, and copy a ready-to-send email into Gmail with clickable links.
 
-## Requirements
-- Node.js 18 or newer
-- npm
+Everything runs in the browser. There is no backend, no AI service and no API key.
 
-## Run locally
+## Features
+
+- Generates a personalized subject line, greeting and body for each business
+- Business types: Restaurant, Cafe, Hotel, Salon, Dental clinic, Other business
+- Optional contact person for a personal greeting
+- "Copy for Gmail" keeps the portfolio and LinkedIn links clickable when pasted
+- Saves your last 50 businesses in the browser (localStorage) so you can reload them
+- Opt-out line included in every email
+
+## Tech Stack
+
+- React
+- Vite
+- lucide-react (icons)
+- Plain CSS
+
+## Getting Started
+
+### 1. Install dependencies
 
 ```bash
 npm install
+```
+
+### 2. Set up environment variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_STORAGE_KEY=outreach-studio-history
+VITE_PORTFOLIO=https://denmarkbadeo.vercel.app/
+VITE_LINKEDIN=https://www.linkedin.com/in/denmark-badeo-76a092407/
+```
+
+All three have fallbacks in the code, so the app still works if they are missing. Variables must start with `VITE_` to be read by Vite. Restart the dev server after changing `.env`.
+
+### 3. Run the app
+
+```bash
 npm run dev
 ```
 
-Open the localhost URL printed by Vite (usually http://localhost:5173).
+### 4. Build for production
 
-## Features
-- Business name, optional contact person, and business type inputs
-- Generates a subject and email using the supplied outreach template
-- Business-type wording for restaurants, cafes, hotels, salons, dental clinics, and other businesses
-- **Copy for Gmail** writes both HTML and plain-text clipboard formats. Gmail should retain clickable portfolio and LinkedIn links when pasted into the message body.
-- Saves up to 50 recent businesses in browser LocalStorage
-- No AI/API key, database, backend, or paid service required
+```bash
+npm run build
+npm run preview
+```
 
-## Notes
-- History is stored only in the browser profile on this computer. Clearing browser site data may remove it.
-- Clipboard rich-text access works on localhost in modern browsers. If clipboard HTML is unavailable, the app falls back to plain text.
-- The email copy preserves the user's original wording except for the business-specific sentence and greeting. Verify the website claim and business details before sending.
+## Usage
+
+1. Type the business name (required).
+2. Optionally add a contact person. If left blank, the email greets the "[Business] team".
+3. Choose the business type.
+4. Click
